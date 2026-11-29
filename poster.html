@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poster Khoa Học - AI Kiểm Tra Chất Lượng Dữ Liệu GS1 Trong Logistics</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gs1: {
+              navy: '#002C6C',
+              dark: '#0A2540',
+              blue: '#0284C7',
+              sky: '#E0F2FE',
+              orange: '#F97316',
+              amber: '#F59E0B',
+              green: '#10B981',
+              emerald: '#059669',
+              red: '#EF4444',
+              softBg: '#F8FAFC',
+              border: '#E2E8F0'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"Space Grotesk"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #e2e8f0;
+      color: #0f172a;
+    }
+    .poster-canvas {
+      width: 1240px;
+      min-height: 1754px; /* Chuẩn A0 / A1 tỷ lệ vàng in ấn 1:1.414 */
+      background-color: #ffffff;
+      background-image: radial-gradient(#e2e8f0 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+      box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.06);
+    }
+    .card-clean {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+    }
+    .card-highlight {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1.5px solid #cbd5e1;
+    }
+    .gradient-header {
+      background: linear-gradient(135deg, #002C6C 0%, #0A2540 60%, #0369a1 100%);
+    }
+    .tag-clo {
+      font-weight: 700;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      letter-spacing: 0.025em;
+    }
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .poster-canvas {
+        box-shadow: none;
+        width: 100% !important;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center py-8 px-4">
+
+  <!-- ==================== CONTROL BAR (NO PRINT) ==================== -->
+  <div class="no-print w-full max-w-[1240px] mb-6 flex flex-wrap items-center justify-between bg-white border border-slate-300 p-4 rounded-2xl shadow-md">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-blue-50 text-gs1-navy flex items-center justify-center font-bold text-lg border border-blue-200">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+      <div>
+        <h2 class="text-slate-900 font-extrabold text-sm">Poster Khoa Học: AI Kiểm Tra Chất Lượng Dữ Liệu GS1 Trong Logistics</h2>
+        <p class="text-xs text-slate-500">Thiết kế sáng sủa, trang nhã, đồ họa chuỗi cung ứng thực tế & chuẩn đầu ra CLO2, CLO3, CLO5</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3 mt-2 sm:mt-0">
+      <a href="index.html" class="px-4 py-2 text-xs font-bold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition flex items-center gap-2">
+        <i class="fa-solid fa-arrow-left text-gs1-navy"></i> Mở Giao Diện Web
+      </a>
+      <button onclick="window.print()" class="px-5 py-2 text-xs font-extrabold rounded-xl bg-gs1-navy hover:bg-blue-900 text-white shadow-md shadow-blue-900/20 transition flex items-center gap-2">
+        <i class="fa-solid fa-print text-gs1-orange"></i> In Poster / Xuất PDF (A0/A1)
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== POSTER CANVAS ==================== -->
+  <div class="poster-canvas p-10 flex flex-col justify-between relative overflow-hidden">
+    
+    <!-- Trang trí góc nhẹ nhàng trang nhã -->
+    <div class="absolute top-0 right-0 w-80 h-80 bg-blue-50/60 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-emerald-50/50 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20"></div>
+
+    <!-- ==================== PHẦN 1: HEADER BANNER SANG TRỌNG ==================== -->
+    <header class="relative z-10 rounded-2xl overflow-hidden shadow-lg border border-slate-200 mb-6">
+      <div class="gradient-header text-white p-7">
+        
+        <!-- Top Row: Logo & CLO Metadata Badges -->
+        <div class="flex items-center justify-between pb-4 border-b border-white/15">
+          <!-- Logo GS1 & Logistics Center -->
+          <div class="flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-xl bg-white text-gs1-navy flex flex-col items-center justify-center font-black text-2xl tracking-tighter shadow-md">
+              <span>GS1</span>
+              <span class="text-[8px] font-bold tracking-widest -mt-1 text-gs1-orange">VIETNAM</span>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold tracking-widest text-orange-300 uppercase">
+                Báo Cáo Nghiên Cứu Khoa Học & Đồ Án Ứng Dụng Công Nghệ Chuỗi Cung Ứng
+              </div>
+              <div class="text-sm font-semibold text-white/90">
+                Khoa Vận Tải - Logistics &bull; Viện Đổi Mới Sáng Tạo Chuyển Đổi Số
+              </div>
+            </div>
+          </div>
+
+          <!-- CLO Learning Outcome Badges -->
+          <div class="flex items-center gap-2">
+            <span class="tag-clo bg-white/10 text-white border border-white/25">
+              <i class="fa-solid fa-award text-amber-300 mr-1"></i> Chương 3: Vai trò GS1 trong Logistics & Mua sắm điện tử
+            </span>
+            <span class="tag-clo bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">CLO2: GS1 Core</span>
+            <span class="tag-clo bg-sky-400/20 text-sky-200 border border-sky-300/30">CLO3: AI/MLP/NLP</span>
+            <span class="tag-clo bg-purple-400/20 text-purple-200 border border-purple-300/30">CLO4: Metrics & KPIs</span>
+            <span class="tag-clo bg-amber-400/20 text-amber-200 border border-amber-300/30">CLO5: Master Data MDG</span>
+          </div>
+        </div>
+
+        <!-- Middle: Title -->
+        <div class="mt-5">
+          <h1 class="text-3xl lg:text-[34px] font-black uppercase tracking-tight leading-tight text-white">
+            AI KIỂM TRA CHẤT LƯỢNG DỮ LIỆU GS1 TRONG CHUỖI LOGISTICS
+          </h1>
+          <p class="text-sm text-blue-100 font-medium mt-2 max-w-5xl leading-relaxed">
+            Mô hình lai kết hợp <strong class="text-orange-300 font-bold">Rule-based Engine (Modulo 10 Checksum)</strong> và <strong class="text-emerald-300 font-bold">Machine Learning (PhoBERT + MLP & Random Forest)</strong> nhằm phát hiện dị biệt mã số, khử trùng lặp ngầm, phân loại GPC Brick, chuẩn hóa sự kiện EPCIS 2.0 và quản trị Master Data chuỗi logistics.
+          </p>
+        </div>
+
+        <!-- Bottom: Research Team & Scope Details -->
+        <div class="mt-4 pt-3 border-t border-white/15 flex flex-wrap items-center justify-between text-xs text-blue-200">
+          <div class="flex items-center gap-6">
+            <span><i class="fa-solid fa-user-tie text-orange-400 mr-1.5"></i> <strong>Nhóm nghiên cứu:</strong> Chuyên ban Dữ liệu Master & Tự động hóa Logistics</span>
+            <span><i class="fa-solid fa-calendar-check text-emerald-400 mr-1.5"></i> <strong>Niên khóa:</strong> 2026 - 2027</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="bg-white/10 px-2.5 py-1 rounded text-[11px] font-mono text-emerald-300 font-bold"><i class="fa-solid fa-circle-check mr-1"></i> 100% Sạch Chuẩn GS1 Global</span>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+
+    <!-- ==================== PHẦN 2: BỐ CỤC NỘI DUNG 3 CỘT SÁNG RÕ ==================== -->
+    <main class="grid grid-cols-12 gap-5 flex-1 relative z-10">
+      
+      <!-- ==================== CỘT 1: THỰC TRẠNG & ĐỐI TƯỢNG GS1 (Width: 3.5 / 12) ==================== -->
+      <section class="col-span-4 flex flex-col gap-5">
+        
+        <!-- Khối 1.1: Vấn Đề & Bối Cảnh (Problem & Context) -->
+        <div class="card-clean p-5 border-l-4 border-l-gs1-red">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-red-100 text-gs1-red flex items-center justify-center font-extrabold text-xs">01</span>
+              <h2 class="text-sm font-extrabold text-slate-800 uppercase tracking-wide">Vấn Đề & Bối Cảnh Thực Tế</h2>
+            </div>
+            <span class="text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded border border-red-200">Chất lượng dữ liệu kém</span>
+          </div>
+
+          <p class="text-xs text-slate-600 leading-relaxed mb-3">
+            Trong chuỗi cung ứng hiện đại (ERP, WMS, sàn TMĐT), <strong class="text-slate-800">30 - 40%</strong> dữ liệu hàng hóa nhập thủ công bị lỗi chính tả, sai mã hoặc thiếu thuộc tính, gây tê liệt hệ thống phân loại tự động và đứt gãy truy xuất nguồn gốc.
+          </p>
+
+          <!-- Infographic: Tác hại của dữ liệu bẩn -->
+          <div class="space-y-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div class="text-[11px] font-bold text-slate-700 flex items-center justify-between">
+              <span>Phân bố các dạng lỗi dữ liệu thô:</span>
+              <span class="text-[10px] font-mono text-slate-400">N=50,000 SKUs</span>
+            </div>
+            
+            <!-- Progress Bar 1 -->
+            <div>
+              <div class="flex justify-between text-[11px] font-semibold text-slate-700 mb-0.5">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark text-red-500 text-[10px]"></i> Trùng lặp ngầm (Khác tên cùng bản chất)</span>
+                <span class="font-bold text-red-600">34.1%</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-2">
+                <div class="bg-red-500 h-2 rounded-full" style="width: 34.1%"></div>
+              </div>
+            </div>
+
+            <!-- Progress Bar 2 -->
+            <div>
+              <div class="flex justify-between text-[11px] font-semibold text-slate-700 mb-0.5">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-triangle-exclamation text-amber-500 text-[10px]"></i> Sai mã số kiểm tra (GTIN Checksum)</span>
+                <span class="font-bold text-amber-600">28.4%</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-2">
+                <div class="bg-amber-500 h-2 rounded-full" style="width: 28.4%"></div>
+              </div>
+            </div>
+
+            <!-- Progress Bar 3 -->
+            <div>
+              <div class="flex justify-between text-[11px] font-semibold text-slate-700 mb-0.5">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-minus text-orange-500 text-[10px]"></i> Thiếu thuộc tính (Brand, Net Content)</span>
+                <span class="font-bold text-orange-600">22.8%</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-2">
+                <div class="bg-orange-500 h-2 rounded-full" style="width: 22.8%"></div>
+              </div>
+            </div>
+
+            <!-- Progress Bar 4 -->
+            <div>
+              <div class="flex justify-between text-[11px] font-semibold text-slate-700 mb-0.5">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-map-pin text-blue-500 text-[10px]"></i> Lệch định danh địa điểm (GLN / WMS Hub)</span>
+                <span class="font-bold text-blue-600">14.7%</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-2">
+                <div class="bg-blue-500 h-2 rounded-full" style="width: 14.7%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Impact Summary Box -->
+          <div class="mt-3 p-2.5 rounded-lg bg-red-50 border border-red-200 flex items-start gap-2 text-[11px] text-red-800">
+            <i class="fa-solid fa-triangle-exclamation text-red-500 mt-0.5"></i>
+            <div><strong>Hậu quả chuỗi cung ứng:</strong> Tắc nghẽn kho bãi tự động, tăng 18% tỷ lệ hoàn hàng (RTO), thất bại khi tra cứu thu hồi sản phẩm khẩn cấp.</div>
+          </div>
+        </div>
+
+        <!-- Khối 1.2: Hệ Thống Định Danh GS1 (GTIN, SSCC, GLN, RFID) -->
+        <div class="card-clean p-5 border-l-4 border-l-gs1-navy flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-blue-100 text-gs1-navy flex items-center justify-center font-extrabold text-xs">02</span>
+                <h2 class="text-sm font-extrabold text-slate-800 uppercase tracking-wide">Trụ Cột Định Danh GS1</h2>
+              </div>
+              <span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">ISO / IEC GS1</span>
+            </div>
+
+            <p class="text-xs text-slate-600 mb-3">
+              Chuẩn GS1 cung cấp ngôn ngữ chung cho chuỗi cung ứng toàn cầu thông qua 4 mã định danh then chốt:
+            </p>
+
+            <!-- 6 Thẻ Nhận diện trực quan (Bổ sung SGTIN & GRAI từ PDF Trang 3-4) -->
+            <div class="grid grid-cols-2 gap-2 mb-3">
+              
+              <!-- GTIN -->
+              <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 hover:border-blue-400 transition">
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  <i class="fa-solid fa-barcode text-gs1-orange text-xs"></i>
+                  <span class="font-bold text-[11px] text-slate-800">GTIN-13/14</span>
+                </div>
+                <p class="text-[9.5px] text-slate-500 leading-tight">Loại hàng thương mại chuẩn hóa (Sản phẩm lẻ & Thùng).</p>
+              </div>
+
+              <!-- SGTIN -->
+              <div class="p-2 rounded-lg bg-emerald-50/60 border border-emerald-300 hover:border-emerald-500 transition">
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  <i class="fa-solid fa-tag text-emerald-600 text-xs"></i>
+                  <span class="font-bold text-[11px] text-emerald-900">SGTIN (GTIN+SN)</span>
+                </div>
+                <p class="text-[9.5px] text-emerald-800 leading-tight">Định danh độc bản từng chiếc hàng (Truy vết tuần tự).</p>
+              </div>
+
+              <!-- SSCC -->
+              <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 hover:border-blue-400 transition">
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  <i class="fa-solid fa-pallet text-blue-600 text-xs"></i>
+                  <span class="font-bold text-[11px] text-slate-800">SSCC (18 số)</span>
+                </div>
+                <p class="text-[9.5px] text-slate-500 leading-tight">Mã kiện pallet logistics vận chuyển đa phương thức.</p>
+              </div>
+
+              <!-- GLN -->
+              <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 hover:border-blue-400 transition">
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  <i class="fa-solid fa-warehouse text-purple-600 text-xs"></i>
+                  <span class="font-bold text-[11px] text-slate-800">GLN (13 số)</span>
+                </div>
+                <p class="text-[9.5px] text-slate-500 leading-tight">Địa điểm vật lý: Nhà máy, Kho tổng, Cửa khẩu, Gate.</p>
+              </div>
+
+              <!-- GRAI / GIAI -->
+              <div class="p-2 rounded-lg bg-amber-50/60 border border-amber-300 hover:border-amber-500 transition">
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  <i class="fa-solid fa-dolly text-amber-700 text-xs"></i>
+                  <span class="font-bold text-[11px] text-amber-900">GRAI & GIAI</span>
+                </div>
+                <p class="text-[9.5px] text-amber-800 leading-tight">Tài sản luân chuyển: Thùng tote, pallet quay vòng, AGV.</p>
+              </div>
+
+              <!-- GPC Brick -->
+              <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 hover:border-blue-400 transition">
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  <i class="fa-solid fa-sitemap text-indigo-600 text-xs"></i>
+                  <span class="font-bold text-[11px] text-slate-800">GPC Brick</span>
+                </div>
+                <p class="text-[9.5px] text-slate-500 leading-tight">Cây phân loại sản phẩm toàn cầu (Segment > Brick).</p>
+              </div>
+
+            </div>
+
+            <!-- HÌNH ẢNH MINH HỌA GS1 THỰC TẾ: Vector Barcode Anatomy & RFID -->
+            <div class="bg-gradient-to-r from-blue-50 to-slate-50 p-3 rounded-xl border border-blue-200 space-y-2">
+              <div class="flex items-center justify-between text-[11px] font-bold text-slate-700">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-microchip text-gs1-blue"></i> Giải Phẫu Mã Vạch & Số Kiểm Tra Modulo 10</span>
+                <span class="font-mono text-gs1-navy bg-white px-2 py-0.5 rounded border border-slate-200 text-[10px]">Algorithm: (3x+y)%10</span>
+              </div>
+
+              <!-- Realistic Visual GS1 Barcode Graphic (SVG) -->
+              <div class="bg-white p-3 rounded-lg border border-slate-300 shadow-sm flex flex-col items-center">
+                <!-- SVG Barcode lines -->
+                <svg width="260" height="42" class="w-full max-w-[260px] h-10">
+                  <rect x="0" y="0" width="3" height="42" fill="#000"/>
+                  <rect x="5" y="0" width="2" height="42" fill="#000"/>
+                  <rect x="10" y="0" width="4" height="36" fill="#000"/>
+                  <rect x="18" y="0" width="1" height="36" fill="#000"/>
+                  <rect x="22" y="0" width="5" height="36" fill="#000"/>
+                  <rect x="30" y="0" width="2" height="36" fill="#000"/>
+                  <rect x="35" y="0" width="4" height="36" fill="#000"/>
+                  <rect x="42" y="0" width="1" height="36" fill="#000"/>
+                  <rect x="47" y="0" width="3" height="36" fill="#000"/>
+                  <rect x="53" y="0" width="2" height="36" fill="#000"/>
+                  <rect x="58" y="0" width="4" height="36" fill="#000"/>
+                  <rect x="66" y="0" width="2" height="36" fill="#000"/>
+                  <rect x="71" y="0" width="1" height="36" fill="#000"/>
+                  <rect x="76" y="0" width="4" height="36" fill="#000"/>
+                  <rect x="83" y="0" width="2" height="36" fill="#000"/>
+                  <rect x="89" y="0" width="3" height="36" fill="#000"/>
+                  <rect x="95" y="0" width="1" height="36" fill="#000"/>
+                  <rect x="100" y="0" width="5" height="36" fill="#000"/>
+                  <rect x="108" y="0" width="2" height="36" fill="#000"/>
+                  <rect x="114" y="0" width="4" height="36" fill="#000"/>
+                  <rect x="122" y="0" width="2" height="42" fill="#000"/>
+                  <rect x="127" y="0" width="2" height="42" fill="#000"/>
+                  <rect x="134" y="0" width="3" height="36" fill="#000"/>
+                  <rect x="140" y="0" width="1" height="36" fill="#000"/>
+                  <rect x="145" y="0" width="5" height="36" fill="#000"/>
+                  <rect x="154" y="0" width="2" height="36" fill="#000"/>
+                  <rect x="159" y="0" width="4" height="36" fill="#000"/>
+                  <rect x="166" y="0" width="2" height="36" fill="#000"/>
+                  <rect x="171" y="0" width="3" height="36" fill="#000"/>
+                  <rect x="177" y="0" width="5" height="36" fill="#000"/>
+                  <rect x="185" y="0" width="1" height="36" fill="#000"/>
+                  <rect x="190" y="0" width="3" height="36" fill="#000"/>
+                  <rect x="196" y="0" width="2" height="36" fill="#000"/>
+                  <rect x="202" y="0" width="4" height="36" fill="#000"/>
+                  <rect x="210" y="0" width="2" height="36" fill="#000"/>
+                  <rect x="215" y="0" width="5" height="36" fill="#000"/>
+                  <rect x="224" y="0" width="2" height="36" fill="#000"/>
+                  <rect x="230" y="0" width="3" height="36" fill="#000"/>
+                  <rect x="236" y="0" width="1" height="36" fill="#000"/>
+                  <rect x="241" y="0" width="4" height="36" fill="#000"/>
+                  <rect x="249" y="0" width="2" height="42" fill="#000"/>
+                  <rect x="254" y="0" width="3" height="42" fill="#000"/>
+                </svg>
+
+                <!-- Numerals with color segmentation -->
+                <div class="flex items-center justify-between w-full max-w-[260px] text-xs font-mono font-bold mt-1 px-1">
+                  <span class="text-blue-700 bg-blue-100 px-1 rounded" title="Tiền tố quốc gia Việt Nam (893)">893</span>
+                  <span class="text-slate-700 bg-slate-100 px-1 rounded" title="Mã số Doanh nghiệp">50001</span>
+                  <span class="text-slate-700 bg-slate-100 px-1 rounded" title="Mã mặt hàng nội bộ">0234</span>
+                  <span class="text-emerald-700 bg-emerald-100 px-1.5 rounded ring-2 ring-emerald-400 font-extrabold" title="Số kiểm tra Modulo 10 chính xác">6</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[10px] text-slate-500 pt-1">
+                <span><i class="fa-solid fa-satellite-dish text-gs1-orange mr-1"></i> RFID Gen2 UHF EPC</span>
+                <span class="text-emerald-700 font-bold"><i class="fa-solid fa-qrcode text-emerald-600 mr-1"></i> GS1 2D Digital Link</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom Quote -->
+          <div class="mt-3 text-[11px] text-slate-500 italic border-t border-slate-200 pt-2">
+            "Không có mã định danh chuẩn, AI không thể kết nối dữ liệu giữa các mắt xích cung ứng."
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- ==================== CỘT 2: GIẢI PHÁP AI & LUỒNG CHUYỂN ĐỔI (Width: 4.5 / 12) ==================== -->
+      <section class="col-span-5 flex flex-col gap-5">
+        
+        <!-- Khối 2.1: Giải Pháp AI - Sơ Đồ Chuyển Đổi (AI Transformation Pipeline) -->
+        <div class="card-clean p-5 border-t-4 border-t-gs1-navy card-highlight">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-blue-100 text-gs1-navy flex items-center justify-center font-extrabold text-xs">03</span>
+              <h2 class="text-sm font-extrabold text-slate-800 uppercase tracking-wide">Giải Pháp AI & Luồng Xử Lý (AI Solution)</h2>
+            </div>
+            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded border border-emerald-200">Hybrid Architecture</span>
+          </div>
+
+          <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+            Kết hợp sức mạnh tính toán tuyệt đối của <strong class="text-slate-800">Rule-based</strong> và khả năng hiểu ngôn ngữ tự nhiên của <strong class="text-slate-800">PhoBERT / NLP</strong>:
+          </p>
+
+          <!-- DIAGRAM LUỒNG XỬ LÝ (INPUT -> AI ENGINE -> OUTPUT) -->
+          <div class="space-y-3">
+            
+            <!-- STAGE 1: Dữ liệu bẩn đầu vào (Dirty Input) -->
+            <div class="p-3 rounded-xl bg-red-50/70 border border-red-200">
+              <div class="flex items-center justify-between mb-1.5">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-md bg-red-500 text-white flex items-center justify-center text-xs font-bold">1</span>
+                  <h3 class="text-xs font-bold text-red-900 uppercase">Dữ Liệu Thô Đầu Vào (Dirty Input)</h3>
+                </div>
+                <span class="text-[9px] font-mono text-red-700 bg-white px-2 py-0.5 rounded border border-red-300">Unstructured CSV / ERP</span>
+              </div>
+              <div class="font-mono text-[11px] bg-white p-2 rounded-lg border border-red-200 text-slate-700 space-y-0.5">
+                <div>&bull; Tên thô: <span class="text-red-600 font-bold">"LIX chanh 1.5kg chai vàng"</span> (Thiếu mã GPC)</div>
+                <div>&bull; Mã quét: <span class="text-red-600 font-bold">8935001023459</span> (Sai checksum Modulo 10)</div>
+              </div>
+            </div>
+
+            <!-- Down Connector Vector -->
+            <div class="flex items-center justify-center -my-1 text-slate-400">
+              <i class="fa-solid fa-arrow-down text-gs1-navy text-xs"></i>
+            </div>
+
+            <!-- STAGE 2: Khối AI Kép (Rule + NLP/ML) -->
+            <div class="p-3.5 rounded-xl bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-gs1-blue shadow-sm space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-md bg-gs1-navy text-white flex items-center justify-center text-xs font-bold">2</span>
+                  <h3 class="text-xs font-bold text-gs1-navy uppercase">Bộ Đôi Xử Lý AI Kép (Dual-Engine)</h3>
+                </div>
+                <span class="text-[10px] font-mono text-blue-700 font-bold bg-white px-2 py-0.5 rounded border border-blue-200">12ms Latency</span>
+              </div>
+
+              <!-- Hai nhánh song song: Rule Engine & NLP Model -->
+              <div class="grid grid-cols-2 gap-2 text-[11px]">
+                
+                <!-- Rule-Based -->
+                <div class="bg-white p-2.5 rounded-lg border border-blue-200">
+                  <div class="font-bold text-blue-800 mb-1 flex items-center gap-1">
+                    <i class="fa-solid fa-filter-circle-check text-blue-600"></i> Rule-Based Engine
+                  </div>
+                  <ul class="text-[10px] text-slate-600 space-y-1 list-disc pl-3">
+                    <li>Thuật toán Modulo 10 cho GTIN.</li>
+                    <li>Kiểm tra độ dài SSCC 18 chữ số.</li>
+                    <li>Validate mã GLN kho bãi.</li>
+                  </ul>
+                </div>
+
+                <!-- NLP / MLP / ML -->
+                <div class="bg-white p-2.5 rounded-lg border border-indigo-200">
+                  <div class="font-bold text-indigo-800 mb-1 flex items-center gap-1">
+                    <i class="fa-solid fa-brain text-indigo-600"></i> NLP / MLP / Random Forest
+                  </div>
+                  <ul class="text-[10px] text-slate-600 space-y-1 list-disc pl-3">
+                    <li><strong>PhoBERT Embeddings:</strong> Vector ngữ nghĩa tiếng Việt.</li>
+                    <li><strong>MLP & Random Forest:</strong> Phân loại GPC Brick.</li>
+                    <li><strong>NER & EPCIS:</strong> Trích xuất thuộc tính & chuẩn 5W1H.</li>
+                  </ul>
+                </div>
+
+              </div>
+
+              <!-- Active Learning Threshold bar -->
+              <div class="bg-white p-2 rounded-lg border border-slate-200 flex items-center justify-between text-[10px]">
+                <span class="font-bold text-slate-700"><i class="fa-solid fa-user-check text-orange-500 mr-1"></i> Ngưỡng Human-in-the-Loop:</span>
+                <span class="font-mono text-slate-600">Confidence &lt; 85% &rarr; Chuyên viên hiệu chỉnh & Train lại</span>
+              </div>
+            </div>
+
+            <!-- Down Connector Vector -->
+            <div class="flex items-center justify-center -my-1 text-slate-400">
+              <i class="fa-solid fa-arrow-down text-emerald-600 text-xs"></i>
+            </div>
+
+            <!-- STAGE 3: Dữ liệu sạch đầu ra (Clean Golden Record) -->
+            <div class="p-3 rounded-xl bg-emerald-50/70 border-2 border-emerald-400">
+              <div class="flex items-center justify-between mb-1.5">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-md bg-emerald-600 text-white flex items-center justify-center text-xs font-bold">3</span>
+                  <h3 class="text-xs font-bold text-emerald-900 uppercase">Dữ Liệu Sạch Đầu Ra (Golden Master Record)</h3>
+                </div>
+                <span class="text-[9px] font-bold text-emerald-700 bg-white px-2 py-0.5 rounded border border-emerald-300">100% Khớp Chuẩn GS1</span>
+              </div>
+              <div class="font-mono text-[11px] bg-white p-2 rounded-lg border border-emerald-200 text-slate-800 space-y-1">
+                <div class="flex items-center justify-between">
+                  <span>&bull; GTIN Chuẩn: <strong class="text-emerald-700">8935001023456</strong></span>
+                  <span class="text-[9px] bg-emerald-100 text-emerald-800 px-1 rounded">Checksum OK</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span>&bull; GPC Brick: <strong class="text-slate-800">10000421 - Nước rửa chén</strong></span>
+                  <span class="text-[9px] bg-blue-100 text-blue-800 px-1 rounded">Taxonomy Match</span>
+                </div>
+                <div class="text-[10px] text-slate-500 pt-0.5 border-t border-slate-100 flex flex-wrap gap-1">
+                  <span class="bg-slate-100 px-1 rounded">Brand: LIX</span>
+                  <span class="bg-slate-100 px-1 rounded">Volume: 1.5kg</span>
+                  <span class="bg-slate-100 px-1 rounded">Variant: Chanh</span>
+                  <span class="bg-slate-100 px-1 rounded">Pack: Chai</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Khối 2.2: Minh Họa Chuỗi Vận Tải Logistics Đa Phương Thức (Logistics Flow Visual) -->
+        <div class="card-clean p-4 border border-slate-200 flex-1 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wide flex items-center gap-1.5">
+              <i class="fa-solid fa-truck-fast text-gs1-orange"></i> Luồng Vận Chuyển Hàng Hóa Thực Tế
+            </h3>
+            <span class="text-[10px] text-slate-400 font-mono">End-to-End Visibility</span>
+          </div>
+
+          <!-- SVG Minh họa chuỗi logistics: Nhà máy -> Kho thông minh -> Xe tải -> Cảng -> Khách hàng -->
+          <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+            <svg viewBox="0 0 460 70" class="w-full h-auto">
+              <!-- Node 1: Factory -->
+              <g transform="translate(10, 10)">
+                <rect x="0" y="0" width="60" height="42" rx="6" fill="#002C6C"/>
+                <path d="M12 30 L12 18 L24 24 L24 18 L36 24 L36 14 L48 20 L48 30 Z" fill="#ffffff"/>
+                <text x="30" y="52" font-size="7" font-weight="bold" fill="#334155" text-anchor="middle">Nhà Máy (GLN)</text>
+              </g>
+
+              <!-- Line 1 with animated arrow -->
+              <line x1="75" y1="28" x2="105" y2="28" stroke="#0284C7" stroke-width="2" stroke-dasharray="3,3"/>
+              <polygon points="105,25 111,28 105,31" fill="#0284C7"/>
+
+              <!-- Node 2: Smart Warehouse -->
+              <g transform="translate(115, 10)">
+                <rect x="0" y="0" width="60" height="42" rx="6" fill="#0284C7"/>
+                <!-- Warehouse icon -->
+                <path d="M15 28 L15 18 L30 12 L45 18 L45 28 Z" fill="#ffffff"/>
+                <rect x="25" y="22" width="10" height="12" fill="#002C6C"/>
+                <text x="30" y="52" font-size="7" font-weight="bold" fill="#334155" text-anchor="middle">Kho WMS (RFID)</text>
+              </g>
+
+              <!-- Line 2 -->
+              <line x1="180" y1="28" x2="210" y2="28" stroke="#10B981" stroke-width="2" stroke-dasharray="3,3"/>
+              <polygon points="210,25 216,28 210,31" fill="#10B981"/>
+
+              <!-- Node 3: Container Truck -->
+              <g transform="translate(220, 10)">
+                <rect x="0" y="0" width="65" height="42" rx="6" fill="#10B981"/>
+                <!-- Truck icon -->
+                <rect x="12" y="16" width="24" height="16" fill="#ffffff" rx="2"/>
+                <path d="M38 20 L48 20 L52 26 L52 32 L38 32 Z" fill="#ffffff"/>
+                <circle cx="20" cy="34" r="3" fill="#0A2540"/>
+                <circle cx="45" cy="34" r="3" fill="#0A2540"/>
+                <text x="32" y="52" font-size="7" font-weight="bold" fill="#334155" text-anchor="middle">Vận Chuyển (SSCC)</text>
+              </g>
+
+              <!-- Line 3 -->
+              <line x1="290" y1="28" x2="320" y2="28" stroke="#F97316" stroke-width="2" stroke-dasharray="3,3"/>
+              <polygon points="320,25 326,28 320,31" fill="#F97316"/>
+
+              <!-- Node 4: Cargo Port / Hub -->
+              <g transform="translate(330, 10)">
+                <rect x="0" y="0" width="60" height="42" rx="6" fill="#F97316"/>
+                <!-- Ship/Cargo icon -->
+                <path d="M14 26 L46 26 L40 34 L20 34 Z" fill="#ffffff"/>
+                <rect x="22" y="18" width="16" height="8" fill="#ffffff"/>
+                <text x="30" y="52" font-size="7" font-weight="bold" fill="#334155" text-anchor="middle">Cửa Khẩu / Hub</text>
+              </g>
+
+              <!-- Line 4 -->
+              <line x1="395" y1="28" x2="415" y2="28" stroke="#8B5CF6" stroke-width="2" stroke-dasharray="3,3"/>
+              <polygon points="415,25 421,28 415,31" fill="#8B5CF6"/>
+
+              <!-- Node 5: Retailer / Customer -->
+              <g transform="translate(425, 10)">
+                <circle cx="16" cy="21" r="15" fill="#8B5CF6"/>
+                <path d="M10 24 L16 14 L22 24 Z" fill="#ffffff"/>
+                <text x="16" y="52" font-size="7" font-weight="bold" fill="#334155" text-anchor="middle">B2B / TMĐT</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="mt-2 text-[10px] text-slate-500 flex items-center justify-between">
+            <span>Dữ liệu GS1 đồng hành cùng từng kiện pallet xuyên suốt chuỗi vận tải.</span>
+            <span class="text-emerald-700 font-bold"><i class="fa-solid fa-check mr-1"></i> Zero Disruption</span>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- ==================== CỘT 3: CHỈ SỐ KPIS & QUẢN TRỊ MASTER DATA (Width: 4 / 12) ==================== -->
+      <section class="col-span-3 flex flex-col gap-5">
+        
+        <!-- Khối 3.1: Chỉ Số & KPIs Đánh Giá (Analytics & Evaluation) -->
+        <div class="card-clean p-5 border-l-4 border-l-gs1-green">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-gs1-green flex items-center justify-center font-extrabold text-xs">04</span>
+              <h2 class="text-sm font-extrabold text-slate-800 uppercase tracking-wide">Chỉ Số & KPIs Đạt Được</h2>
+            </div>
+            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">CLO4 Metrics</span>
+          </div>
+
+          <p class="text-xs text-slate-600 mb-3">
+            Kết quả thử nghiệm thực tế trên tập <strong class="text-slate-800">1,248 SKU</strong> logistics hàng tiêu dùng nhanh (FMCG):
+          </p>
+
+          <!-- Bộ 6 Chỉ Số Đánh Giá Chuẩn Hóa (Khớp 100% Excel & PDF Trang 13) -->
+          <div class="grid grid-cols-3 gap-2 mb-3">
+            
+            <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 text-center">
+              <div class="text-xl font-black text-blue-700 font-mono">96.8%</div>
+              <div class="text-[9px] font-bold text-slate-700 uppercase mt-0.5">Accuracy</div>
+              <div class="text-[8px] text-slate-500">Excel Hướng 2</div>
+            </div>
+
+            <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 text-center">
+              <div class="text-xl font-black text-gs1-navy font-mono">97.1%</div>
+              <div class="text-[9px] font-bold text-slate-700 uppercase mt-0.5">F1-Score</div>
+              <div class="text-[8px] text-slate-500">PhoBERT + MLP/RF</div>
+            </div>
+
+            <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 text-center">
+              <div class="text-xl font-black text-emerald-600 font-mono">98.2%</div>
+              <div class="text-[9px] font-bold text-slate-700 uppercase mt-0.5">Precision</div>
+              <div class="text-[8px] text-slate-500">Excel Hướng 1</div>
+            </div>
+
+            <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 text-center">
+              <div class="text-xl font-black text-purple-600 font-mono">96.1%</div>
+              <div class="text-[9px] font-bold text-slate-700 uppercase mt-0.5">Recall</div>
+              <div class="text-[8px] text-slate-500">Bao phủ dị biệt</div>
+            </div>
+
+            <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 text-center">
+              <div class="text-xl font-black text-gs1-orange font-mono">88.5%</div>
+              <div class="text-[9px] font-bold text-slate-700 uppercase mt-0.5">Giảm Thủ Công</div>
+              <div class="text-[8px] text-slate-500">1,104 / 1,248 duyệt</div>
+            </div>
+
+            <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 text-center">
+              <div class="text-xl font-black text-slate-800 font-mono">12 ms</div>
+              <div class="text-[9px] font-bold text-slate-700 uppercase mt-0.5">Độ Trễ / SKU</div>
+              <div class="text-[8px] text-slate-500">API Realtime</div>
+            </div>
+
+          </div>
+
+          <!-- Bảng so sánh phương pháp tinh gọn -->
+          <div class="overflow-hidden rounded-xl border border-slate-200 text-[10px]">
+            <table class="w-full text-left">
+              <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                <tr>
+                  <th class="p-1.5">Mô hình</th>
+                  <th class="p-1.5 text-center">Precision</th>
+                  <th class="p-1.5 text-center">Recall</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 font-medium text-slate-600">
+                <tr>
+                  <td class="p-1.5">Rule-based đơn thuần</td>
+                  <td class="p-1.5 text-center font-mono">71.2%</td>
+                  <td class="p-1.5 text-center font-mono">63.5%</td>
+                </tr>
+                <tr>
+                  <td class="p-1.5">NLP TF-IDF thuần túy</td>
+                  <td class="p-1.5 text-center font-mono">84.6%</td>
+                  <td class="p-1.5 text-center font-mono">81.0%</td>
+                </tr>
+                <tr class="bg-emerald-50 text-emerald-900 font-bold">
+                  <td class="p-1.5 flex items-center gap-1">
+                    <i class="fa-solid fa-crown text-amber-500"></i> AI Hybrid (Đề xuất)
+                  </td>
+                  <td class="p-1.5 text-center font-mono text-emerald-700">96.8%</td>
+                  <td class="p-1.5 text-center font-mono text-emerald-700">97.5%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Khối 3.2: Quy Trình Quản Trị Master Data (MDG Flow - CLO5) -->
+        <div class="card-clean p-5 border-l-4 border-l-gs1-amber flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-extrabold text-xs">05</span>
+                <h2 class="text-sm font-extrabold text-slate-800 uppercase tracking-wide">Quy Trình Quản Trị Master Data</h2>
+              </div>
+              <span class="text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">CLO5 MDG</span>
+            </div>
+
+            <p class="text-xs text-slate-600 mb-3">
+              5 bước làm sạch và duy trì tính toàn vẹn của dữ liệu danh mục hàng hóa trong doanh nghiệp:
+            </p>
+
+            <!-- 5 Steps Timeline (Light & Clean) -->
+            <div class="space-y-2 text-[11px]">
+              
+              <div class="flex items-start gap-2.5 p-1.5 rounded-lg bg-slate-50 border border-slate-200">
+                <span class="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0 mt-0.5">1</span>
+                <div>
+                  <strong class="text-slate-800">Audit & Profile:</strong>
+                  <span class="text-slate-500 text-[10px] block">Quét toàn bộ SKU trong ERP để thống kê tỷ lệ lỗi và trường rỗng.</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-2.5 p-1.5 rounded-lg bg-slate-50 border border-slate-200">
+                <span class="w-5 h-5 rounded-full bg-gs1-navy text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0 mt-0.5">2</span>
+                <div>
+                  <strong class="text-slate-800">Cleanse & Deduplicate:</strong>
+                  <span class="text-slate-500 text-[10px] block">Tính Cosine Similarity để gộp các SKU trùng tên nhưng khác mã.</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-2.5 p-1.5 rounded-lg bg-slate-50 border border-slate-200">
+                <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0 mt-0.5">3</span>
+                <div>
+                  <strong class="text-slate-800">GPC Brick Taxonomy:</strong>
+                  <span class="text-slate-500 text-[10px] block">Gán nhãn chuẩn hóa danh mục GS1 toàn cầu cho mọi sản phẩm.</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-2.5 p-1.5 rounded-lg bg-slate-50 border border-slate-200">
+                <span class="w-5 h-5 rounded-full bg-gs1-orange text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0 mt-0.5">4</span>
+                <div>
+                  <strong class="text-slate-800">Enrich Mandatory Attributes:</strong>
+                  <span class="text-slate-500 text-[10px] block">Tự động bổ sung thông số Brand, Net Content, Packaging Form.</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-2.5 p-1.5 rounded-lg bg-slate-50 border border-slate-200">
+                <span class="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0 mt-0.5">5</span>
+                <div>
+                  <strong class="text-slate-800">Continuous Realtime API Guard:</strong>
+                  <span class="text-slate-500 text-[10px] block">Chốt chặn tự động tại cổng API khi phát sinh đơn hàng hoặc SKU mới.</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Governance Certification Badge -->
+          <div class="mt-3 p-2 bg-blue-50 border border-blue-200 rounded-lg flex items-center justify-between text-[10px] text-blue-900 font-bold">
+            <span class="flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-blue-600"></i> Tuân thủ khung quản trị GS1 Data Quality Framework</span>
+            <span class="font-mono text-emerald-700">ISO 8000</span>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+
+    <!-- ==================== PHẦN 3: FOOTER CHÂN TRANG HỌC PHẦN ==================== -->
+    <footer class="mt-6 pt-4 border-t-2 border-slate-200 flex flex-wrap items-center justify-between text-xs text-slate-500 relative z-10">
+      <div class="flex items-center gap-3">
+        <span class="font-extrabold text-gs1-navy flex items-center gap-1.5">
+          <i class="fa-solid fa-book-open-reader text-gs1-orange"></i>
+          Chương 3: Vai Trò GS1 Trong Logistics Và Mua Sắm Điện Tử
+        </span>
+        <span class="text-slate-300">|</span>
+        <span class="font-semibold text-slate-600">Đáp ứng chuẩn đầu ra: <strong>CLO2, CLO3, CLO5</strong></span>
+      </div>
+
+      <div class="flex items-center gap-4 mt-2 sm:mt-0 font-medium text-[11px]">
+        <span class="text-slate-600"><i class="fa-solid fa-code text-gs1-blue mr-1"></i> GS1 AI Logistics Navigator Suite</span>
+        <span class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full border border-slate-300 font-mono">Phiên bản 2.6 - Sáng & Rõ nét</span>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>
